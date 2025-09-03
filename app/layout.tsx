@@ -1,6 +1,9 @@
 
 import './globals.css'
 import type { Metadata } from 'next'
+import { Plus_Jakarta_Sans } from 'next/font/google'
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400','600','700'] })
 
 export const metadata: Metadata = {
   title: 'Þvottahús — Áskrift að hreinu lífi',
@@ -14,15 +17,15 @@ export const metadata: Metadata = {
     locale: 'is_IS',
     type: 'website',
   },
-  icons: {
-    icon: '/favicon.ico'
-  }
+  icons: { icon: '/favicon.ico' }
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="is">
-      <body className="min-h-screen bg-white text-slate-900">{children}</body>
+      <body className={`${jakarta.className} min-h-screen bg-white text-ink-900`}>
+        {children}
+      </body>
     </html>
   )
 }

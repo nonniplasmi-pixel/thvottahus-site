@@ -4,3 +4,10 @@
 @tailwind utilities;
 
 html, body { height: 100%; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+.hero-gradient {
+  background-image:
+    radial-gradient(60rem 60rem at 20% -20%, rgba(31,153,196,0.25), transparent 60%),
+    radial-gradient(50rem 50rem at 120% 10%, rgba(31,153,196,0.20), transparent 60%);
+}
