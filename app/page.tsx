@@ -1,20 +1,27 @@
 
 "use client";
 import { useState, useMemo } from 'react'
-import { Sparkles, Truck, Shield, BadgeCheck, ArrowRight, Calendar, Check, Phone, Mail, MapPin } from 'lucide-react'
+import { Sparkles, Truck, Shield, BadgeCheck, ArrowRight, Check, Phone, Mail, MapPin } from 'lucide-react'
 import { Button } from '@/components/Button'
 
 const BRAND = { name: 'Þvottahús', tagline: 'Áskrift að hreinu lífi', phone: '+354 555 1234', email: 'hallo@thvottahus.is', address: 'Suðurlandsbraut 10, Reykjavík' }
 
-const PLANS = [
-  { id: 'lite', name: 'Lite', price: 12900, desc: '1 poki á viku · ~6–8 kg' },
+type Plan = {
+  id: string
+  name: string
+  price: number
+  desc: string
+  popular: boolean
+}
+
+const PLANS: Plan[] = [
+  { id: 'lite', name: 'Lite', price: 12900, desc: '1 poki á viku · ~6–8 kg', popular: false },
   { id: 'standard', name: 'Standard', price: 19900, desc: '2 pokar á viku · ~12–16 kg', popular: true },
-  { id: 'premium', name: 'Premium', price: 34900, desc: '3 pokar á viku · ~18–24 kg' },
-] as const
-type PlanId = typeof PLANS[number]['id']
+  { id: 'premium', name: 'Premium', price: 34900, desc: '3 pokar á viku · ~18–24 kg', popular: false },
+]
 
 export default function Page() {
-  const [selected, setSelected] = useState<PlanId>('standard')
+  const [selected, setSelected] = useState<Plan['id']>('standard')
   const price = useMemo(()=> PLANS.find(p=>p.id===selected)!.price, [selected])
 
   return (
@@ -67,7 +74,7 @@ export default function Page() {
         <h2 className="text-3xl font-bold mb-6">Verð & pakkar</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {PLANS.map(p=> (
-            <div key={p.id} className={`border rounded-2xl p-5 ${p.popular? 'border-slate-900 shadow' : ''}`}>
+            <div key={p.id} className={`border rounded-2xl p-5 ${p.popular ? 'border-slate-900 shadow' : ''}`}>
               <div className="flex items-center justify-between mb-1">
                 <div className="font-semibold">{p.name}</div>
                 {p.popular && <span className="text-xs px-2 py-1 rounded-full bg-slate-900 text-white">Vinsælast</span>}
